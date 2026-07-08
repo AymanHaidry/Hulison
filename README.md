@@ -1,4 +1,4 @@
-# StrokHaus
+# Hulison
 
 A living digital art institution. One AI artist paints continuously, 24/7. Every visitor on Earth sees the exact same canvas at the same moment — no prompts, no buttons, no interaction. The world simply watches.
 
