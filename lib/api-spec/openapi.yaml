@@ -1,0 +1,388 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: StrokHaus API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: artist
+    description: Artist identity and state
+  - name: paintings
+    description: Painting archive operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /artist:
+    get:
+      operationId: getArtist
+      tags: [artist]
+      summary: Get resident artist identity
+      description: Returns the permanent identity of the museum's resident artist
+      responses:
+        "200":
+          description: Artist identity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Artist"
+
+  /paintings/current:
+    get:
+      operationId: getCurrentPainting
+      tags: [paintings]
+      summary: Get current painting state
+      description: Returns the current painting in progress with all strokes so far (for late joiners)
+      responses:
+        "200":
+          description: Current painting state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentPainting"
+
+  /paintings:
+    get:
+      operationId: listPaintings
+      tags: [paintings]
+      summary: List archived paintings
+      description: Returns paginated list of completed paintings
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 24
+        - name: q
+          in: query
+          schema:
+            type: string
+          description: Search by title
+        - name: mood
+          in: query
+          schema:
+            type: string
+          description: Filter by mood
+        - name: period
+          in: query
+          schema:
+            type: string
+          description: Filter by period
+      responses:
+        "200":
+          description: List of archived paintings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaintingList"
+
+  /paintings/{id}:
+    get:
+      operationId: getPainting
+      tags: [paintings]
+      summary: Get a single archived painting
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Painting details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Painting"
+        "404":
+          description: Not found
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [artist]
+      summary: Get museum statistics
+      description: Total paintings, runtime, current mood, active viewers
+      responses:
+        "200":
+          description: Museum statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MuseumStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Artist:
+      type: object
+      properties:
+        name:
+          type: string
+        sealSvg:
+          type: string
+          description: SVG string of the artist's procedurally generated seal
+        favoriteColors:
+          type: array
+          items:
+            type: string
+        personality:
+          $ref: "#/components/schemas/Personality"
+        currentMood:
+          type: string
+        currentPeriod:
+          type: ["string", "null"]
+        birthTimestamp:
+          type: string
+          format: date-time
+      required:
+        - name
+        - sealSvg
+        - favoriteColors
+        - personality
+        - currentMood
+        - currentPeriod
+        - birthTimestamp
+
+    Personality:
+      type: object
+      properties:
+        confidence:
+          type: number
+        curiosity:
+          type: number
+        chaos:
+          type: number
+        patience:
+          type: number
+        minimalism:
+          type: number
+        aggression:
+          type: number
+        warmth:
+          type: number
+        precision:
+          type: number
+        energy:
+          type: number
+      required:
+        - confidence
+        - curiosity
+        - chaos
+        - patience
+        - minimalism
+        - aggression
+        - warmth
+        - precision
+        - energy
+
+    Stroke:
+      type: object
+      properties:
+        x:
+          type: number
+        y:
+          type: number
+        pressure:
+          type: number
+        angle:
+          type: number
+        size:
+          type: number
+        opacity:
+          type: number
+        color:
+          type: string
+        dryness:
+          type: number
+        type:
+          type: string
+          enum: [stroke, pause, phase_change, complete]
+        phase:
+          type: integer
+        timestamp:
+          type: number
+      required:
+        - x
+        - y
+        - pressure
+        - angle
+        - size
+        - opacity
+        - color
+        - dryness
+        - type
+        - phase
+        - timestamp
+
+    CurrentPainting:
+      type: object
+      properties:
+        id:
+          type: ["integer", "null"]
+        seed:
+          type: number
+        phase:
+          type: integer
+        strokeCount:
+          type: integer
+        startedAt:
+          type: string
+          format: date-time
+        strokes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Stroke"
+        mood:
+          type: string
+        isComplete:
+          type: boolean
+      required:
+        - id
+        - seed
+        - phase
+        - strokeCount
+        - startedAt
+        - strokes
+        - mood
+        - isComplete
+
+    Painting:
+      type: object
+      properties:
+        id:
+          type: integer
+        museumNumber:
+          type: string
+        seed:
+          type: number
+        title:
+          type: string
+        completedAt:
+          type: string
+          format: date-time
+        duration:
+          type: integer
+          description: Duration in seconds
+        strokeCount:
+          type: integer
+        mood:
+          type: string
+        dominantColors:
+          type: array
+          items:
+            type: string
+        palette:
+          type: array
+          items:
+            type: string
+        period:
+          type: ["string", "null"]
+        viewerCount:
+          type: integer
+        thumbnailData:
+          type: ["string", "null"]
+          description: Base64 encoded thumbnail
+        isExtraordinary:
+          type: boolean
+        strokeHistory:
+          type: array
+          items:
+            $ref: "#/components/schemas/Stroke"
+          description: Full stroke history (only on detail endpoint)
+        previewStrokes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Stroke"
+          description: First ~80 strokes for thumbnail rendering in archive grid
+      required:
+        - id
+        - museumNumber
+        - seed
+        - title
+        - completedAt
+        - duration
+        - strokeCount
+        - mood
+        - dominantColors
+        - palette
+        - period
+        - viewerCount
+        - thumbnailData
+        - isExtraordinary
+        - strokeHistory
+        - previewStrokes
+
+    PaintingList:
+      type: object
+      properties:
+        paintings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Painting"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required:
+        - paintings
+        - total
+        - page
+        - totalPages
+
+    MuseumStats:
+      type: object
+      properties:
+        totalPaintings:
+          type: integer
+        totalRuntime:
+          type: integer
+          description: Total runtime in seconds since artist birth
+        currentMood:
+          type: string
+        currentPeriod:
+          type: ["string", "null"]
+        activeViewers:
+          type: integer
+        currentPhase:
+          type: integer
+        currentStrokeCount:
+          type: integer
+      required:
+        - totalPaintings
+        - totalRuntime
+        - currentMood
+        - currentPeriod
+        - activeViewers
+        - currentPhase
+        - currentStrokeCount

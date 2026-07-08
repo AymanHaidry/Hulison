@@ -1,0 +1,223 @@
+import { z } from "zod/v4";
+export declare const artistTable: import("drizzle-orm/pg-core").PgTableWithColumns<{
+    name: "artist";
+    schema: undefined;
+    columns: {
+        id: import("drizzle-orm/pg-core").PgColumn<{
+            name: "id";
+            tableName: "artist";
+            dataType: "number";
+            columnType: "PgSerial";
+            data: number;
+            driverParam: number;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: true;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        name: import("drizzle-orm/pg-core").PgColumn<{
+            name: "name";
+            tableName: "artist";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        sealSvg: import("drizzle-orm/pg-core").PgColumn<{
+            name: "seal_svg";
+            tableName: "artist";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        favoriteColors: import("drizzle-orm/pg-core").PgColumn<{
+            name: "favorite_colors";
+            tableName: "artist";
+            dataType: "json";
+            columnType: "PgJsonb";
+            data: string[];
+            driverParam: unknown;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            $type: string[];
+        }>;
+        personality: import("drizzle-orm/pg-core").PgColumn<{
+            name: "personality";
+            tableName: "artist";
+            dataType: "json";
+            columnType: "PgJsonb";
+            data: {
+                confidence: number;
+                curiosity: number;
+                chaos: number;
+                patience: number;
+                minimalism: number;
+                aggression: number;
+                warmth: number;
+                precision: number;
+                energy: number;
+            };
+            driverParam: unknown;
+            notNull: true;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            $type: {
+                confidence: number;
+                curiosity: number;
+                chaos: number;
+                patience: number;
+                minimalism: number;
+                aggression: number;
+                warmth: number;
+                precision: number;
+                energy: number;
+            };
+        }>;
+        currentMood: import("drizzle-orm/pg-core").PgColumn<{
+            name: "current_mood";
+            tableName: "artist";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        currentPeriod: import("drizzle-orm/pg-core").PgColumn<{
+            name: "current_period";
+            tableName: "artist";
+            dataType: "string";
+            columnType: "PgText";
+            data: string;
+            driverParam: string;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: [string, ...string[]];
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        birthTimestamp: import("drizzle-orm/pg-core").PgColumn<{
+            name: "birth_timestamp";
+            tableName: "artist";
+            dataType: "date";
+            columnType: "PgTimestamp";
+            data: Date;
+            driverParam: string;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+    };
+    dialect: "pg";
+}>;
+export declare const insertArtistSchema: z.ZodObject<{
+    name: z.ZodString;
+    sealSvg: z.ZodString;
+    favoriteColors: z.ZodType<string[], string[], z.core.$ZodTypeInternals<string[], string[]>>;
+    personality: z.ZodType<{
+        confidence: number;
+        curiosity: number;
+        chaos: number;
+        patience: number;
+        minimalism: number;
+        aggression: number;
+        warmth: number;
+        precision: number;
+        energy: number;
+    }, {
+        confidence: number;
+        curiosity: number;
+        chaos: number;
+        patience: number;
+        minimalism: number;
+        aggression: number;
+        warmth: number;
+        precision: number;
+        energy: number;
+    }, z.core.$ZodTypeInternals<{
+        confidence: number;
+        curiosity: number;
+        chaos: number;
+        patience: number;
+        minimalism: number;
+        aggression: number;
+        warmth: number;
+        precision: number;
+        energy: number;
+    }, {
+        confidence: number;
+        curiosity: number;
+        chaos: number;
+        patience: number;
+        minimalism: number;
+        aggression: number;
+        warmth: number;
+        precision: number;
+        energy: number;
+    }>>;
+    currentMood: z.ZodOptional<z.ZodString>;
+    currentPeriod: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    birthTimestamp: z.ZodOptional<z.ZodDate>;
+}, {
+    out: {};
+    in: {};
+}>;
+export type InsertArtist = z.infer<typeof insertArtistSchema>;
+export type Artist = typeof artistTable.$inferSelect;
+//# sourceMappingURL=artist.d.ts.map
